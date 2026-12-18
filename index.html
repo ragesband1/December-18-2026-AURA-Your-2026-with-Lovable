@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURA · Your 2026 with Lovable</title>
+<meta name="claude:search" content="Interactive neon home page with 3D aurora borealis hero, lightning background, fireworks on hover, neon cursor trail, carousel, feature cards, table, dashboard, ambient music, AI voice and firecracker sound effects.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#05030a;color:#fff;font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:60}
+section,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.aura-text{background:linear-gradient(90deg,#7c8cff,#ff3ea5,#ff7a1a,#ff2d55,#7c8cff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite;filter:drop-shadow(0 0 18px #ff3ea5aa)}
+@keyframes flow{to{background-position:200% center}}
+.aurora{position:absolute;inset:-30%;filter:blur(60px);opacity:.6;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 25%,#00ffa3 40%,transparent 55%),linear-gradient(65deg,transparent 30%,#7c5cff 48%,transparent 66%),linear-gradient(160deg,transparent 35%,#ff3ea5 52%,transparent 70%);animation:aur 12s ease-in-out infinite alternate}
+@keyframes aur{from{transform:translateY(-6%) skewX(-10deg)}to{transform:translateY(6%) skewX(10deg) scale(1.15)}}
+.ring{position:absolute;inset:0;margin:auto;width:min(82vw,480px);height:min(82vw,480px);border-radius:50%;border:2px solid transparent;pointer-events:none}
+.r1{border-top-color:#ff3ea5;border-bottom-color:#7c5cff;box-shadow:0 0 30px #ff3ea566;animation:s1 10s linear infinite}
+.r2{width:min(100vw,640px);height:min(100vw,640px);border-left-color:#00ffa3;border-right-color:#ffd23f;animation:s2 14s linear infinite}
+@keyframes s1{from{transform:rotateX(70deg)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+@keyframes s2{from{transform:rotateY(70deg)}to{transform:rotateY(70deg) rotateZ(-360deg)}}
+@media (prefers-reduced-motion:reduce){.ring,.aurora,.aura-text,.live{animation:none}}
+.btn{border:1px solid #ffffff26;background:#ffffff0d;padding:.45rem .9rem;border-radius:999px;font-size:.8rem;color:#fff;cursor:pointer;transition:.2s}
+.btn:hover{border-color:#7c5cff;box-shadow:0 0 14px #7c5cff}
+.cta{display:inline-block;padding:.75rem 1.5rem;border-radius:999px;background:linear-gradient(90deg,#ff3ea5,#7c5cff);font-weight:700;box-shadow:0 0 18px #ff3ea5;transition:.3s}
+.cta:hover{transform:scale(1.06);box-shadow:0 0 34px #ff3ea5,0 0 60px #7c5cff}
+.nl{color:#cbd5e1;transition:.2s}.nl:hover{color:#fff;text-shadow:0 0 10px #ff3ea5}
+.sec{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;text-align:center;margin-bottom:2.5rem;text-shadow:0 0 18px #7c5cff99}
+.card{position:relative;border-radius:20px;padding:1.4rem;background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff1a;backdrop-filter:blur(10px);transition:transform .35s,box-shadow .35s,border-color .35s;cursor:pointer}
+.card:hover{transform:translateY(-8px) rotateX(5deg);border-color:var(--c);box-shadow:0 0 28px var(--c),inset 0 0 22px color-mix(in srgb,var(--c) 35%,transparent)}
+.card h3{font-size:1.15rem;font-weight:700;margin:.2rem 0 .4rem}
+.card p{color:#cbd5e1;font-size:.9rem;line-height:1.5}
+.icon{font-size:2.2rem}
+.cnt{font-size:2.5rem;font-weight:700;color:var(--c);text-shadow:0 0 14px var(--c)}
+.slide{min-width:100%;min-height:270px;padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6rem}
+.slide h3{font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:700}
+.slide p{color:#cbd5e1;max-width:30rem}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:#000b;border:1px solid #fff3;font-size:1.6rem;line-height:1;color:#fff;cursor:pointer;transition:.2s}
+.nav-btn:hover{box-shadow:0 0 16px #ff3ea5;border-color:#ff3ea5}
+.dot{width:10px;height:10px;border-radius:99px;background:#ffffff33;transition:.3s;cursor:pointer}
+.dot.on{width:28px;background:linear-gradient(90deg,#ff3ea5,#7c5cff);box-shadow:0 0 10px #ff3ea5}
+td,th{padding:1rem;text-align:left}
+th{color:#94a3b8;font-weight:600}
+.row{transition:.25s;cursor:pointer}
+.row:hover{background:#ff3ea51a;box-shadow:inset 3px 0 #ff3ea5,0 0 20px #ff3ea533}
+.bar{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,#7c5cff,#ff3ea5);box-shadow:0 0 12px #ff3ea566;transform-origin:bottom;transition:transform .3s,filter .3s;animation:grow .8s ease backwards}
+.bar:hover{transform:scaleY(1.08);filter:brightness(1.4)}
+@keyframes grow{from{transform:scaleY(0)}}
+.prog{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:.4rem 0 1rem}
+.prog span{display:block;height:100%;background:linear-gradient(90deg,#00ffa3,#7c5cff);box-shadow:0 0 10px #00ffa3;transition:width 1s}
+.live{color:#00ffa3;font-size:.8rem;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+
+<div id="gate" class="fixed inset-0 z-[100] grid cursor-pointer place-items-center bg-black transition-opacity duration-700">
+  <div class="px-6 text-center">
+    <div class="aura-text text-[30vw] font-bold leading-none md:text-[10rem]">aura</div>
+    <p class="mt-4 animate-pulse text-gray-300">Click to enter · i-click para pumasok 🎆</p>
+  </div>
+</div>
+
+<nav class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-md" style="padding-top:env(safe-area-inset-top,0px)">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+    <a href="#home" class="aura-text text-xl font-bold">Lovable · aura</a>
+    <div class="hidden gap-6 text-sm md:flex">
+      <a class="nl" href="#stats">Stats</a><a class="nl" href="#carousel">Showcase</a><a class="nl" href="#cards">Features</a><a class="nl" href="#dash">Dashboard</a><a class="nl" href="#table">Table</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="music" class="btn">🎵 Music</button>
+      <button id="voice" class="btn">🗣️ Voice</button>
+      <button id="menu" class="btn md:hidden">☰</button>
+    </div>
+  </div>
+  <div id="mobile" class="flex-col gap-3 px-6 pb-4 text-sm md:hidden" style="display:none">
+    <a class="nl" href="#stats">Stats</a><a class="nl" href="#carousel">Showcase</a><a class="nl" href="#cards">Features</a><a class="nl" href="#dash">Dashboard</a><a class="nl" href="#table">Table</a>
+  </div>
+</nav>
+
+<section id="home" class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-20 pt-28 [perspective:1200px]">
+  <div class="aurora"></div>
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+  <div id="vr" class="relative text-center transition-transform duration-300 [transform-style:preserve-3d]">
+    <p class="text-sm tracking-[.3em] text-gray-400">Your 2026 with Lovable</p>
+    <h1 class="aura-text mt-2 text-[24vw] font-bold leading-none md:text-[10rem]">aura</h1>
+    <p class="mx-auto mt-4 max-w-xl text-gray-300">Ang 2026 mo sa isang page: aurora, kidlat, fireworks, at musika. I-hover, i-click, at pakinggan.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="#stats" class="cta">See my stats</a>
+      <button id="narrate" class="btn px-5 py-2.5">Narrate ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="stats" class="mx-auto max-w-5xl px-4 py-24">
+  <h2 class="sec">Your 2026 numbers</h2>
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <div class="card fxh" style="--c:#ff3ea5" data-say="You created 4 apps"><div class="cnt" data-n="4">0</div><p>apps created</p></div>
+    <div class="card fxh" style="--c:#ffd23f" data-say="19 minutes built"><div class="cnt" data-n="19">0</div><p>minutes built</p></div>
+    <div class="card fxh" style="--c:#00ffa3" data-say="9 messages sent"><div class="cnt" data-n="9">0</div><p>messages sent</p></div>
+    <div class="card fxh" style="--c:#7c5cff" data-say="4,858 lines of code"><div class="cnt" data-n="4858">0</div><p>lines of code</p></div>
+  </div>
+</section>
+
+<section id="carousel" class="mx-auto max-w-4xl px-4 py-24">
+  <h2 class="sec">Showcase</h2>
+  <div id="car" class="relative overflow-hidden rounded-3xl border border-white/10">
+    <div id="track" class="flex transition-transform duration-700 ease-out">
+      <div class="slide" style="background:linear-gradient(135deg,#ff3ea533,#7c5cff33)" data-say="Idea to app in minutes"><div class="text-5xl">💡</div><h3>Idea → app sa minuto</h3><p>Isang prompt lang, buo na ang layout, data, at style.</p></div>
+      <div class="slide" style="background:linear-gradient(135deg,#ffd23f33,#ff7a1a33)" data-say="Nineteen minutes of building"><div class="text-5xl">⏱️</div><h3>19 minuto ng build</h3><p>Mabilis pero solid. Hindi mo kailangang magpuyat.</p></div>
+      <div class="slide" style="background:linear-gradient(135deg,#00ffa333,#5ad1ff33)" data-say="4,858 lines of code, all generated"><div class="text-5xl">⚡</div><h3>4,858 lines of code</h3><p>Lahat ng code, nakakabit at gumagana agad.</p></div>
+      <div class="slide" style="background:linear-gradient(135deg,#7c5cff33,#ff2d5533)" data-say="Aurora mode on"><div class="text-5xl">🌌</div><h3>Aurora mode on</h3><p>Dashboard na kumikinang sa neon, handa nang i-share.</p></div>
+    </div>
+    <button id="prev" class="nav-btn left-3" aria-label="Previous">‹</button>
+    <button id="next" class="nav-btn right-3" aria-label="Next">›</button>
+  </div>
+  <div id="dots" class="mt-5 flex justify-center gap-2"></div>
+</section>
+
+<section id="cards" class="mx-auto max-w-6xl px-4 py-24">
+  <h2 class="sec">Features · i-hover mo ako 🎆</h2>
+  <div class="grid gap-6 md:grid-cols-3">
+    <div class="card fxh" style="--c:#ff3ea5" data-say="Aurora borealis in 3D"><div class="icon">🌌</div><h3>3D Aurora VR</h3><p>Umiikot na aurora at 3D rings na sumusunod sa mouse mo.</p></div>
+    <div class="card fxh" style="--c:#ffd23f" data-say="Electric lightning background"><div class="icon">⚡</div><h3>Electric Shock BG</h3><p>Random na kidlat sa background na may flash.</p></div>
+    <div class="card fxh" style="--c:#00ffa3" data-say="AI voice is on"><div class="icon">🗣️</div><h3>AI Voices</h3><p>Nagsasalita ang site gamit ang boses ng browser mo.</p></div>
+    <div class="card fxh" style="--c:#7c5cff" data-say="Aura music"><div class="icon">🎵</div><h3>Aura Music</h3><p>Ambient loop na hango sa vibe ng aurora.</p></div>
+    <div class="card fxh" style="--c:#ff7a1a" data-say="Firecracker sound effects"><div class="icon">🧨</div><h3>Firecracker SFX</h3><p>Pop-pop-pop sa bawat hover at click.</p></div>
+    <div class="card fxh" style="--c:#ff2d55" data-say="Neon cursor"><div class="icon">✨</div><h3>Neon Cursor</h3><p>May neon trail ang mouse mo saan man pumunta.</p></div>
+  </div>
+</section>
+
+<section id="table" class="mx-auto max-w-4xl px-4 py-24">
+  <h2 class="sec">Apps built in 2026</h2>
+  <div class="overflow-x-auto rounded-2xl border border-white/10 bg-white/[.03] backdrop-blur">
+    <table class="w-full min-w-[480px] text-sm">
+      <thead><tr class="border-b border-white/10"><th>App</th><th>Messages</th><th>Minutes</th><th>Lines</th></tr></thead>
+      <tbody>
+        <tr class="row fxh" data-say="Aura Portfolio"><td>Aura Portfolio</td><td>3</td><td>6</td><td>1,420</td></tr>
+        <tr class="row fxh" data-say="Budget Tracker"><td>Budget Tracker</td><td>2</td><td>4</td><td>980</td></tr>
+        <tr class="row fxh" data-say="Recipe Hub"><td>Recipe Hub</td><td>2</td><td>5</td><td>1,286</td></tr>
+        <tr class="row fxh" data-say="Quiz Night"><td>Quiz Night</td><td>2</td><td>4</td><td>1,172</td></tr>
+      </tbody>
+      <tfoot><tr class="font-bold text-[#ffd23f]"><td>Total</td><td>9</td><td>19</td><td>4,858</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section id="dash" class="mx-auto max-w-6xl px-4 py-24">
+  <h2 class="sec">Dashboard</h2>
+  <div class="grid gap-6 md:grid-cols-3">
+    <div class="card fxh md:col-span-2" style="--c:#7c5cff" data-say="Monthly build activity">
+      <div class="mb-4 flex items-center justify-between"><h3>Build activity</h3><span class="live">● live</span></div>
+      <div class="flex h-48 items-end gap-2">
+        <div class="bar" style="height:20%"></div><div class="bar" style="height:35%"></div><div class="bar" style="height:28%"></div><div class="bar" style="height:50%"></div><div class="bar" style="height:42%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:72%"></div><div class="bar" style="height:92%"></div>
+      </div>
+      <div class="mt-2 flex justify-between text-xs text-gray-500"><span>Jan</span><span>Jun</span><span>Dec</span></div>
+    </div>
+    <div class="card fxh" style="--c:#00ffa3" data-say="Your 2026 goals">
+      <h3>Goals 2026</h3>
+      <p>Apps built · 4 of 6</p><div class="prog"><span style="width:67%"></span></div>
+      <p>Messages · 9 of 20</p><div class="prog"><span style="width:45%"></span></div>
+      <p>Build time · 19 of 30 min</p><div class="prog"><span style="width:63%"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-white/10 py-10 text-center text-sm text-gray-500">aura · 2026 · made with 💜 and a little 🧨</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const bg=$('#bg'),fx=$('#fx'),bc=bg.getContext('2d'),fc=fx.getContext('2d');
+let W,H;const resize=()=>{W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight};
+addEventListener('resize',resize);resize();
+
+/* Lightning background */
+let bolts=[],flash=0;
+function bolt(){let x=Math.random()*W,y=0;const p=[[x,y]];while(y<H){y+=15+Math.random()*35;x+=(Math.random()-.5)*70;p.push([x,y])}bolts.push({p,l:1});flash=.6}
+function bgLoop(){bc.clearRect(0,0,W,H);if(Math.random()<.012)bolt();
+  if(flash>.01){bc.fillStyle=`rgba(190,215,255,${flash*.1})`;bc.fillRect(0,0,W,H);flash*=.85}
+  bolts=bolts.filter(b=>b.l>0);
+  for(const b of bolts){bc.save();bc.globalAlpha=b.l;bc.strokeStyle='#d6f1ff';bc.shadowColor='#5ad1ff';bc.shadowBlur=18;bc.lineWidth=2;bc.beginPath();b.p.forEach(([x,y],i)=>i?bc.lineTo(x,y):bc.moveTo(x,y));bc.stroke();bc.restore();b.l-=.06}
+  requestAnimationFrame(bgLoop)}
+
+/* Fireworks + neon cursor trail */
+const P=[],COL=['#ff3ea5','#00ffa3','#7c5cff','#ffd23f','#ff7a1a','#5ad1ff'],rc=()=>COL[Math.random()*COL.length|0];
+function burst(x,y,n,s){if(P.length>900)return;const c=rc();for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*s+1;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,k:.012+Math.random()*.01,g:.05,r:2+Math.random()*2,c:Math.random()<.7?c:rc()})}}
+function trail(x,y){if(P.length<700)P.push({x,y,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,l:1,k:.035,g:0,r:3,c:rc()})}
+function fxLoop(){fc.clearRect(0,0,W,H);fc.globalCompositeOperation='lighter';
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy=p.vy*.96+p.g;p.l-=p.k;
+    if(p.l<=0){P.splice(i,1);continue}
+    fc.globalAlpha=p.l;fc.fillStyle=p.c;fc.shadowColor=p.c;fc.shadowBlur=14;fc.beginPath();fc.arc(p.x,p.y,p.r*p.l+.3,0,6.283);fc.fill()}
+  requestAnimationFrame(fxLoop)}
+
+/* Web Audio: firecrackers, blips, ambient music */
+let AC,M,MG,DL,NB,musicOn=false,sfx=true,vo=true,timer,ni=0,nt=0;
+const SC=[220,261.63,329.63,392,440,523.25,659.25],PAT=[0,2,4,2,5,4,2,1,0,3,5,3,4,2,1,2];
+function initAudio(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();
+  M=AC.createGain();M.gain.value=.7;M.connect(AC.destination);
+  MG=AC.createGain();MG.gain.value=0;MG.connect(M);
+  DL=AC.createDelay();DL.delayTime.value=.3;const fb=AC.createGain();fb.gain.value=.35;DL.connect(fb);fb.connect(DL);DL.connect(M);
+  NB=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function crack(){if(!AC||!sfx)return;const t=AC.currentTime;
+  for(let i=0;i<6;i++){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),t0=t+i*.06+Math.random()*.04;
+    s.buffer=NB;f.type='highpass';f.frequency.value=1200+Math.random()*2500;
+    g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.9,t0+.004);g.gain.exponentialRampToValueAtTime(.001,t0+.15);
+    s.connect(f);f.connect(g);g.connect(M);s.start(t0,Math.random()*.3,.18)}}
+function blip(f=900,d=.07){if(!AC||!sfx)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(M);o.start(t);o.stop(t+d)}
+function note(f,t,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(MG);g.connect(DL);o.start(t);o.stop(t+d+.05)}
+function sched(){while(nt<AC.currentTime+.2){note(SC[PAT[ni%PAT.length]],nt,.4,'triangle',.12);if(ni%8==0)note(SC[0]/2,nt,1.8,'sine',.14);ni++;nt+=.25}}
+function toggleMusic(){initAudio();AC.resume();musicOn=!musicOn;
+  if(musicOn){nt=Math.max(nt,AC.currentTime+.05);MG.gain.setTargetAtTime(.5,AC.currentTime,.4);timer=setInterval(sched,80)}
+  else{MG.gain.setTargetAtTime(0,AC.currentTime,.3);clearInterval(timer)}
+  $('#music').textContent=musicOn?'🎵 On':'🎵 Music'}
+
+/* AI voice (browser speech synthesis) */
+function say(t){if(!vo||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices();
+  u.voice=v.find(x=>/fil|en-PH/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;u.pitch=1.15;u.rate=1.02;speechSynthesis.speak(u)}
+
+/* Count-up numbers */
+function count(el){const t=+el.dataset.n,s=performance.now();
+  const f=n=>{const p=Math.min((n-s)/1400,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+/* Hover + click effects on cards, stats, rows, widgets */
+$$('.fxh').forEach(el=>{
+  const at=(n,s)=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n,s)};
+  el.addEventListener('mouseenter',()=>{at(28,3.5);crack();const c=el.querySelector('.cnt');if(c)count(c)});
+  el.addEventListener('click',()=>{at(70,6);crack();say(el.dataset.say)});
+});
+$$('button,.cta').forEach(b=>b.addEventListener('mouseenter',()=>blip(1200,.04)));
+
+/* 3D tilt on hero + neon trail on mouse and touch */
+const vr=$('#vr');
+addEventListener('mousemove',e=>{trail(e.clientX,e.clientY);const x=e.clientX/W-.5,y=e.clientY/H-.5;vr.style.transform=`rotateY(${x*18}deg) rotateX(${-y*12}deg)`});
+addEventListener('touchmove',e=>{const t=e.touches[0];trail(t.clientX,t.clientY)},{passive:true});
+
+/* Carousel */
+const track=$('#track'),slides=[...track.children],dotsEl=$('#dots');let ci=0,auto;
+const dots=slides.map((_,i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>{go(i);say(slides[i].dataset.say)};dotsEl.append(b);return b});
+function go(i){ci=(i+slides.length)%slides.length;track.style.transform=`translateX(-${ci*100}%)`;dots.forEach((d,j)=>d.classList.toggle('on',j===ci))}
+function play(){clearInterval(auto);auto=setInterval(()=>go(ci+1),4000)}
+$('#next').onclick=()=>{go(ci+1);say(slides[ci].dataset.say);play()};
+$('#prev').onclick=()=>{go(ci-1);say(slides[ci].dataset.say);play()};
+$('#car').onmouseenter=()=>clearInterval(auto);
+$('#car').onmouseleave=play;
+go(0);play();
+
+/* Controls */
+$('#gate').onclick=()=>{initAudio();AC.resume();const g=$('#gate');g.style.opacity=0;g.style.pointerEvents='none';setTimeout(()=>g.remove(),700);$$('.cnt').forEach(count);say('Welcome to aura, your 2026 with Lovable.')};
+$('#narrate').onclick=()=>say('Your 2026 with Lovable. Four apps created, nineteen minutes built, nine messages sent, and four thousand eight hundred fifty eight lines of code.');
+$('#music').onclick=toggleMusic;
+$('#voice').onclick=()=>{vo=!vo;$('#voice').textContent=vo?'🗣️ Voice':'🔇 Voice';if(vo)say('Voice on')};
+$('#menu').onclick=()=>{const m=$('#mobile');m.style.display=m.style.display==='flex'?'none':'flex'};
+$$('#mobile a').forEach(a=>a.onclick=()=>{$('#mobile').style.display='none'});
+
+bgLoop();fxLoop();
+</script>
+</body>
+</html>
